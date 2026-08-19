@@ -1,0 +1,2 @@
+Explain, in three sentences, why quantized 7B language models trade some
+accuracy for the ability to run on consumer CPU hardware.
