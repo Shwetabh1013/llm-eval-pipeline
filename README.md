@@ -5,6 +5,21 @@ prompt-strategy ablations (zero-shot / few-shot / chain-of-thought),
 profiling inference latency (TTFT / TPOT, P95), and benchmarking on
 HellaSwag and MMLU via `lm-eval-harness`.
 
+## Key finding
+
+Ran a 13-condition prompt-strategy ablation (zero-shot / few-shot / CoT) on
+a quantized Mistral-7B across HellaSwag and MMLU. **Prompting strategy's
+effect on accuracy is task-dependent, not a general property of the
+model**: zero-shot outperformed every few-shot and CoT condition on
+HellaSwag, while all strategies were statistically indistinguishable on
+MMLU. Full writeup, methodology, and three real bugs found along the way
+(including a chat-template artifact that produced a misleadingly perfect
+100% accuracy result before being caught and fixed) are in
+[RESULTS.md](RESULTS.md).
+
+![HellaSwag scaling](results/scaling_curve_hellaswag.png)
+![MMLU scaling](results/scaling_curve_mmlu.png)
+
 ## What this measures
 
 1. **Output guardrails** — deterministic decoding, JSON-schema validation, stop-sequence enforcement, retry-on-violation.
